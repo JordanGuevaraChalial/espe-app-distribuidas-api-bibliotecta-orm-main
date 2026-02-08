@@ -19,7 +19,7 @@ router.post('/login', async (req, res) => {
         if(!passwordValid){
             res.status(401).json({"mensaje":"Usuario o Contraseña incorrecta."});
         }
-        const token =jwt.sign({id:usuario.id, username:usuario.username}, SECRET, {expiresIN:'5min'});
+        const token =jwt.sign({id:usuario.id, username:usuario.username}, SECRET, {expiresIn:'5min'});
         res.json({token});
     } catch (error) {
         console.log("Error: ",error)

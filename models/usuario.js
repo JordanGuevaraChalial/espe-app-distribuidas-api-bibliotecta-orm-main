@@ -1,4 +1,4 @@
-const {sequelize, DataTypes} = require('../database');
+const {sequelize, DataTypes} = require('./database');
 const bcrypt = require('bcrypt');
 
 const Usuario = sequelize.define('Usuario', {
@@ -16,17 +16,14 @@ const Usuario = sequelize.define('Usuario', {
         type: DataTypes.STRING, 
         allowNull: false
     }
-},{
-        hooks: {
-            beforeCreate: async (usuario)=>{
-                const salt = await bcrypt.genSalt(10);
-                usuario.password = await bcrypt.hash(usuario.password,salt);
-
-            }
-        }
-    }, {
+}, {
     tableName: 'usuario',
-    timestamps: false
-}
-);
+    timestamps: false,
+    hooks: {
+        beforeCreate: async (usuario)=>{
+            const salt = await bcrypt.genSalt(10);
+            usuario.password = await bcrypt.hash(usuario.password,salt);
+        }
+    }
+});
 module.exports = Usuario;
